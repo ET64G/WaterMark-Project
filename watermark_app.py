@@ -127,6 +127,7 @@ class WatermarkApplication:
         self.sidebar_frame = sidebar_frame
         
         # TODO: Image Upload Control Section - Buttons for selecting images and resetting to default background
+        upload_section = self.create_section(sidebar_frame, "📤 Image Upload")
         upload_btn = tk.Button(
             upload_section,
             text="Select Image",
@@ -165,6 +166,7 @@ class WatermarkApplication:
         self.upload_status.pack(pady=5)
         
         # TODO: Watermark Type Selection - Text input or logo upload for watermark source
+        watermark_section = self.create_section(sidebar_frame, "💧 Watermark Type")
         
         text_entry = tk.Entry(
             watermark_section,
@@ -201,6 +203,7 @@ class WatermarkApplication:
         logo_btn.pack(fill=tk.X, pady=5)
         
         # TODO: Position Selection - Radio buttons for choosing watermark placement (5 positions)
+        position_section = self.create_section(sidebar_frame, "📍 Position")
         
         positions = [
             ("Top Left", "top-left"),
@@ -265,6 +268,7 @@ class WatermarkApplication:
         opacity_scale.pack(fill=tk.X, pady=5)
         
         # TODO: Size Control - Dropdown combobox for watermark size selection
+        size_frame = tk.Frame(settings_section, bg="#f9f9f9")
         size_frame.pack(fill=tk.X, pady=5)
         
         size_label = tk.Label(
@@ -289,6 +293,7 @@ class WatermarkApplication:
         size_combo.current(1)
         
         # TODO: Action Buttons Section - Preview and Save buttons for watermark operations
+        actions_section = self.create_section(sidebar_frame, "🎬 Actions")
         
         preview_btn = tk.Button(
             actions_section,
@@ -615,6 +620,9 @@ class WatermarkApplication:
     def apply_text_watermark(self, base_image, text):
         # TODO: Text Watermark Application - Renders text watermark onto image with font, position, and opacity
         # TODO: Text Rendering - Calculates font size, position, applies opacity, and draws with outline for visibility
+        # Create a drawing context
+        draw = ImageDraw.Draw(base_image)
+        
         base_width, base_height = base_image.size
         size_ratio = {"small": 0.05, "medium": 0.08, "large": 0.12}
         font_size = int(base_width * size_ratio.get(self.size.get(), 0.08))
@@ -652,6 +660,8 @@ class WatermarkApplication:
     def calculate_position(self, img_width, img_height, watermark_width, watermark_height):
         # TODO: Position Calculator - Computes x,y coordinates for watermark based on selected position option
         # TODO: Position Options - Supports 5 positions: top-left, top-right, center, bottom-left, bottom-right
+        position = self.position.get()
+        padding = 10
         
         if position == "top-left":
             return (padding, padding)
