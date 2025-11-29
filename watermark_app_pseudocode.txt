@@ -1,0 +1,143 @@
+WATERMARK DESKTOP APPLICATION - PSEUDOCODE
+==========================================
+
+MAIN APPLICATION
+----------------
+1. Initialize application window
+   - Set window title: "Watermark Application"
+   - Set window size (e.g., 800x600)
+   - Create main layout container
+
+2. Create user interface elements
+   - Upload button: "Select Image"
+   - Image preview area
+   - Watermark input section:
+     * Text input field: "Enter watermark text"
+     * OR logo upload button: "Select Logo Image"
+   - Watermark position selector (dropdown/buttons):
+     * Top-left, Top-right, Bottom-left, Bottom-right, Center
+   - Opacity slider: "Watermark Opacity (0-100%)"
+   - Size slider: "Watermark Size (small, medium, large)"
+   - Preview button: "Preview Watermarked Image"
+   - Save button: "Save Watermarked Image"
+   - Status label: Shows messages/errors
+
+3. Set up event handlers
+   - On "Select Image" button click: call UploadImage()
+   - On "Select Logo Image" button click: call UploadLogo()
+   - On "Preview" button click: call PreviewWatermark()
+   - On "Save" button click: call SaveWatermark()
+   - On opacity/size change: update preview if image loaded
+
+
+FUNCTION: UploadImage()
+-----------------------
+1. Open file dialog
+   - Filter for image formats (PNG, JPG, JPEG, GIF, BMP)
+2. IF user selects a file:
+   - Read image file
+   - Display image in preview area
+   - Store image path in variable: originalImage
+   - Enable watermark controls
+   - Set status: "Image loaded successfully"
+3. ELSE:
+   - Set status: "No image selected"
+
+
+FUNCTION: UploadLogo()
+----------------------
+1. Open file dialog
+   - Filter for image formats (PNG, JPG, JPEG, GIF, BMP)
+2. IF user selects a file:
+   - Read logo image file
+   - Store logo path in variable: logoImage
+   - Hide text watermark input
+   - Set status: "Logo loaded"
+3. ELSE:
+   - Set status: "No logo selected"
+
+
+FUNCTION: PreviewWatermark()
+----------------------------
+1. Check if originalImage exists
+   - IF not: Show error "Please upload an image first"
+   - RETURN
+2. Create a copy of originalImage: watermarkImage
+3. Get watermark settings:
+   - watermarkText = text from input field
+   - logoImage = uploaded logo (if exists)
+   - position = selected position option
+   - opacity = opacity slider value (0-100)
+   - size = size slider value (small/medium/large)
+4. Calculate watermark dimensions based on size setting
+   - small = 10% of image width
+   - medium = 20% of image width
+   - large = 30% of image width
+5. Calculate position coordinates based on position setting
+   - Top-left: (10, 10)
+   - Top-right: (imageWidth - watermarkWidth - 10, 10)
+   - Bottom-left: (10, imageHeight - watermarkHeight - 10)
+   - Bottom-right: (imageWidth - watermarkWidth - 10, imageHeight - watermarkHeight - 10)
+   - Center: ((imageWidth - watermarkWidth)/2, (imageHeight - watermarkHeight)/2)
+6. Apply watermark:
+   - IF logoImage exists:
+     * Resize logoImage to calculated dimensions
+     * Apply opacity/transparency
+     * Overlay logoImage onto watermarkImage at calculated position
+   - ELSE IF watermarkText is not empty:
+     * Create text watermark with specified font size
+     * Apply text color (default: white with shadow)
+     * Apply opacity/transparency
+     * Draw text onto watermarkImage at calculated position
+7. Display watermarkImage in preview area
+8. Set status: "Preview updated"
+
+
+FUNCTION: SaveWatermark()
+-------------------------
+1. Check if preview exists
+   - IF not: Show error "Please preview watermark first"
+   - RETURN
+2. Open save file dialog
+   - Default filename: "watermarked_[original_filename]"
+   - Filter for image formats (PNG, JPG, JPEG)
+3. IF user selects save location:
+   - Save watermarkImage to selected path
+   - Set status: "Image saved successfully"
+   - Show success message
+4. ELSE:
+   - Set status: "Save cancelled"
+
+
+VALIDATION RULES
+----------------
+1. Image must be uploaded before watermarking
+2. Either text OR logo must be provided (not both)
+3. Opacity must be between 0-100
+4. Position must be selected
+5. Save format should preserve quality (PNG recommended)
+
+
+ERROR HANDLING
+--------------
+1. IF image file cannot be read:
+   - Show error: "Invalid image file. Please try another."
+2. IF image is too large:
+   - Show warning: "Large image may take time to process"
+   - Continue processing
+3. IF save fails:
+   - Show error: "Failed to save image. Check file permissions."
+4. IF watermark size exceeds image:
+   - Auto-adjust watermark size to fit image
+
+
+OPTIONAL ENHANCEMENTS
+---------------------
+- Rotate watermark option
+- Multiple watermarks
+- Batch processing (multiple images)
+- Undo/Redo functionality
+- Image resize before watermarking
+- Custom font selection for text watermarks
+- Color picker for text watermark color
+
